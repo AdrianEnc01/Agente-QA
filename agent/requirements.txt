@@ -1,0 +1,10 @@
+
+langchain>=0.2.0
+langchain-openai>=0.1.7
+openai>=1.40.0
+jsonschema>=4.22.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+requests>=2.31.0
+pyyaml>=6.0.1
+pandas>=2.2.2

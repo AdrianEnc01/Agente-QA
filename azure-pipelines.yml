@@ -1,0 +1,63 @@
+
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  PYTHON_VERSION: '3.11'
+  JAVA_VERSION: '17'
+
+stages:
+- stage: Generate
+  displayName: 'Generar suite con agente'
+  jobs:
+  - job: Agent
+    steps:
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '$(PYTHON_VERSION)'
+    - script: |
+        python -m pip install -r agent/requirements.txt
+      displayName: 'Instalar dependencias del agente'
+    - script: |
+        export AZURE_OPENAI_ENDPOINT=$(AZURE_OPENAI_ENDPOINT)
+        export AZURE_OPENAI_API_KEY=$(AZURE_OPENAI_API_KEY)
+        export AZURE_OPENAI_API_VERSION=$(AZURE_OPENAI_API_VERSION)
+        export AZURE_OPENAI_DEPLOYMENT=$(AZURE_OPENAI_DEPLOYMENT)
+        python agent/app.py
+      displayName: 'Ejecutar agente (LangChain)'
+    - publish: selenium
+      artifact: selenium-src
+      displayName: 'Publicar código Java generado'
+    - publish: reports/rtm
+      artifact: rtm
+      displayName: 'Publicar RTM'
+
+- stage: Test
+  dependsOn: Generate
+  jobs:
+  - job: Selenium
+    steps:
+    - download: current
+      artifact: selenium-src
+    - task: JavaToolInstaller@0
+      inputs:
+        versionSpec: '$(JAVA_VERSION)'
+        jdkArchitectureOption: 'x64'
+        jdkSourceOption: 'PreInstalled'
+    - script: |
+        cd $(Pipeline.Workspace)/selenium-src
+        mvn -B -q test
+      displayName: 'Ejecutar tests (mvn test)'
+    - task: PublishTestResults@2
+      inputs:
+        testResultsFormat: 'JUnit'
+        testResultsFiles: '**/surefire-reports/*.xml'
+        testRunTitle: 'Selenium TestNG'
+      condition: succeededOrFailed()
+    - script: |
+        python agent/tools/ado_workitems.py --from '$(Pipeline.Workspace)/selenium-src/**/surefire-reports/*.xml'
+      displayName: 'Crear bugs en ADO (si hay fallos)'
+      condition: failed()

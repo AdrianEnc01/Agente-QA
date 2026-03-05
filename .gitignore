@@ -1,0 +1,60 @@
+
+# Python
+agent/.venv/
+__pycache__/
+*.pyc
+.env
+
+# Java / Maven
+selenium/target/
+*.iml
+.idea/
+.classpath
+.project
+.settings/
+
+# Generated
+generated/
+reports/rtm/*.csv
+qa-istqb-agent-starter.zip
+
+# Additional ignores (expanded)
+# Python caches / build
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+.Python
+.pytest_cache/
+
+# Maven / Java artifacts
+*.class
+*.jar
+*.war
+*.ear
+target/
+
+# IDEs
+.vscode/
+out/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Credentials / secrets
+*.pem
+*.key
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.swp

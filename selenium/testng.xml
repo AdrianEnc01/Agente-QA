@@ -1,0 +1,9 @@
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="Selenium Suite" verbose="1">
+  <test name="Functional">
+    <classes>
+      <class name="tests.AuthTests"/>
+    </classes>
+  </test>
+</suite>

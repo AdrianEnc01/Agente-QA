@@ -1,0 +1,12 @@
+
+Titulo: Autenticación OrangeHRM (demo)
+
+Historias/AC (resumen):
+- Como usuario válido, al ingresar credenciales correctas, debo acceder al Dashboard.
+- Con credenciales incorrectas, debo ver un mensaje de error y permanecer en la página de login.
+- Los campos Usuario y Password son obligatorios.
+- (Opcional de negocio) Tras 3 intentos fallidos consecutivos, bloquear temporalmente la autenticación.
+
+Requisitos no funcionales relevantes:
+- Tiempo de respuesta < 3s en condiciones normales.
+- Mensajes claros y accesibles.
